@@ -1,0 +1,89 @@
+\section{Příklad 1}
+% Jako parametr zadejte skupinu (A-H)
+\prvniZadani{B}
+
+\begin{align*}
+U &= U_1 + U_2 = 95 + 115 = 210\,\mathrm{V}
+\end{align*}
+
+Převod trojúhelníku na hvězdu:
+\begin{align*}
+R_A &= \frac{R_1 \cdot R_2}{R_1 + R_2 + R_3} = \frac{650 \cdot 730}{650 + 730 + 340} = 275.8721\,\Omega \\[6pt]
+R_B &= \frac{R_1 \cdot R_3}{R_1 + R_2 + R_3} = \frac{650 \cdot 340}{650 + 730 + 340} = 128.4884\,\Omega \\[6pt]
+R_C &= \frac{R_2 \cdot R_3}{R_1 + R_2 + R_3} = \frac{730 \cdot 340}{650 + 730 + 340} = 144.3023\,\Omega
+\end{align*}
+
+\begin{align*}
+R_{46} &= R_4 + R_6 = 330 + 830 = 1160\,\Omega \\[6pt]
+R_{78} &= \frac{R_7 \cdot R_8}{R_7 + R_8} = \frac{340 \cdot 220}{340 + 220} = 133.5714\,\Omega
+\end{align*}
+
+\begin{center}
+\begin{circuitikz}
+    \draw (0,4) to[dcvsource, v_=$U$] (0,0)
+          (0,4) to[R, l=$R_A$] (3,4)
+          (3,4) -- (3,5.5)
+          to[R, l=$R_B$] (6,5.5)
+          to[R, l=$R_{46}$] (9,5.5) -- (9,4)
+          (3,4) -- (3,2.5)
+          to[R, l_=$R_C$] (6,2.5)
+          to[R, l_=$R_5$] (9,2.5) -- (9,4)
+          (9,4) -- (10,4) -- (10,0)
+          to[R, l=$R_{78}$] (0,0);
+    \draw (3,4) node[circ]{} (9,4) node[circ]{};
+\end{circuitikz}
+\end{center}
+
+\begin{align*}
+R_{B46} &= R_B + R_{46} = 128.4884 + 1160 = 1288.4884\,\Omega \\[6pt]
+R_{C5} &= R_C + R_5 = 144.3023 + 410 = 554.3023\,\Omega
+\end{align*}
+
+\begin{center}
+\begin{circuitikz}
+    \draw (0,4) to[dcvsource, v_=$U$] (0,0)
+          (0,4) to[R, l=$R_A$] (3,4)
+          (3,4) -- (3,5)
+          to[R, l=$R_{B46}$] (7,5) -- (7,4)
+          (3,4) -- (3,3)
+          to[R, l_=$R_{C5}$] (7,3) -- (7,4)
+          (7,4) -- (8,4) -- (8,0)
+          to[R, l=$R_{78}$] (0,0);
+    \draw (3,4) node[circ]{} (7,4) node[circ]{};
+\end{circuitikz}
+\end{center}
+
+\begin{align*}
+R_{B46C5} &= \frac{R_{B46} \cdot R_{C5}}{R_{B46} + R_{C5}} = \frac{1288.4884 \cdot 554.3023}{1288.4884 + 554.3023} = 387.5709\,\Omega
+\end{align*}
+
+\begin{center}
+\begin{circuitikz}
+    \draw (0,3) to[dcvsource, v_=$U$] (0,0)
+          (0,3) to[R, l=$R_A$] (3,3)
+          to[R, l=$R_{B46C5}$] (6,3) -- (6,0)
+          to[R, l=$R_{78}$] (0,0);
+\end{circuitikz}
+\end{center}
+
+\begin{align*}
+R_{EKV} &= R_A + R_{B46C5} + R_{78} = 275.8721 + 387.5709 + 133.5714 = 797.0144\,\Omega
+\end{align*}
+
+\begin{center}
+\begin{circuitikz}
+    \draw (0,3) to[dcvsource, v_=$U$] (0,0)
+          (0,3) -- (3,3)
+          to[R, l=$R_{EKV}$, i>^=$I$] (3,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+
+\begin{align*}
+I &= \frac{U}{R_{EKV}} = \frac{210}{797.0144} = 0.2635\,\mathrm{A}
+\end{align*}
+
+$R_7$ a $R_8$ jsou paralelně, mají stejné napětí:
+\begin{align*}
+U_{R7} &= U_{R78} = I \cdot R_{78} = \frac{U}{R_{EKV}} \cdot R_{78} = \frac{210}{797.0144} \cdot 133.5714 = 35.1938\,\mathrm{V} \\[6pt]
+I_{R7} &= \frac{U_{R7}}{R_7} = \frac{35.1938}{340} = 0.1035\,\mathrm{A}
+\end{align*}

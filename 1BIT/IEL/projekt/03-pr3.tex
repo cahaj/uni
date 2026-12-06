@@ -1,0 +1,119 @@
+\section{Příklad 3}
+% Jako parametr zadejte skupinu (A-H)
+\tretiZadani{B}
+
+Levý dolní uzel je referenční.\\[6pt]
+
+Rovnice pro uzly A, B, C:
+\begin{align*}
+\text{A:} \quad & \frac{U_A}{R_1} + \frac{U_A - U_B}{R_2} + \frac{U_A - U_B}{R_3} = I_1 \\[6pt]
+\text{B:} \quad & \frac{U_B - U_A}{R_2} + \frac{U_B - U_A}{R_3} + \frac{U_B - U_C}{R_5} + \frac{U_B - U_C - U}{R_6} = 0 \\[6pt]
+\text{C:} \quad & \frac{U_C}{R_4} + \frac{U_C - U_B}{R_5} + \frac{U_C - U_B + U}{R_6} = I_2
+\end{align*}
+
+Maticový zápis:
+\[
+\begin{pmatrix}
+\frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3} & -\frac{1}{R_2} - \frac{1}{R_3} & 0 \\[6pt]
+-\frac{1}{R_2} - \frac{1}{R_3} & \frac{1}{R_2} + \frac{1}{R_3} + \frac{1}{R_5} + \frac{1}{R_6} & -\frac{1}{R_5} - \frac{1}{R_6} \\[6pt]
+0 & -\frac{1}{R_5} - \frac{1}{R_6} & \frac{1}{R_4} + \frac{1}{R_5} + \frac{1}{R_6}
+\end{pmatrix}
+\cdot
+\begin{pmatrix} U_A \\[6pt] U_B \\[6pt] U_C \end{pmatrix}
+=
+\begin{pmatrix} I_1 \\[6pt] \frac{U}{R_6} \\[6pt] I_2 - \frac{U}{R_6} \end{pmatrix}
+\]
+
+Označení prvků matice (vodivosti v mS) a pravé strany (proudy v mA):
+\begin{align*}
+G_{11} &= \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3} = \frac{1}{490} + \frac{1}{450} + \frac{1}{610} = 5.9024\,\mathrm{mS} \\[6pt]
+G_{12} = G_{21} &= -\frac{1}{R_2} - \frac{1}{R_3} = -\frac{1}{450} - \frac{1}{610} = -3.8616\,\mathrm{mS} \\[6pt]
+G_{22} &= \frac{1}{R_2} + \frac{1}{R_3} + \frac{1}{R_5} + \frac{1}{R_6} = \frac{1}{450} + \frac{1}{610} + \frac{1}{340} + \frac{1}{550} = 8.6209\,\mathrm{mS} \\[6pt]
+G_{23} = G_{32} &= -\frac{1}{R_5} - \frac{1}{R_6} = -\frac{1}{340} - \frac{1}{550} = -4.7594\,\mathrm{mS} \\[6pt]
+G_{33} &= \frac{1}{R_4} + \frac{1}{R_5} + \frac{1}{R_6} = \frac{1}{340} + \frac{1}{340} + \frac{1}{550} = 7.7005\,\mathrm{mS} \\[12pt]
+I_{A} &= I_1 = 700\,\mathrm{mA} \\[6pt]
+I_{B} &= \frac{U}{R_6} = \frac{150}{550} = 272.7273\,\mathrm{mA} \\[6pt]
+I_{C} &= I_2 - \frac{U}{R_6} = 0.8 - \frac{150}{550} = 527.2727\,\mathrm{mA}
+\end{align*}
+
+\[
+G =
+\begin{pmatrix}
+G_{11} & G_{12} & 0 \\
+G_{21} & G_{22} & G_{23} \\
+0 & G_{32} & G_{33}
+\end{pmatrix}
+=
+\begin{pmatrix}
+5.9024 & -3.8616 & 0 \\
+-3.8616 & 8.6209 & -4.7594 \\
+0 & -4.7594 & 7.7005
+\end{pmatrix}
+\qquad
+I =
+\begin{pmatrix} I_A \\ I_B \\ I_C \end{pmatrix}
+=
+\begin{pmatrix} 700 \\ 272.7273 \\ 527.2727 \end{pmatrix}
+\]
+
+Řešení Cramerovým pravidlem:
+\begin{align*}
+\det G &=
+\begin{vmatrix}
+G_{11} & G_{12} & 0 \\
+G_{21} & G_{22} & G_{23} \\
+0 & G_{32} & G_{33}
+\end{vmatrix}
+= G_{11} G_{22} G_{33} - G_{11} G_{23} G_{32} - G_{12} G_{21} G_{33} \\[6pt]
+&= 5.9024 \cdot 8.6209 \cdot 7.7005 - 5.9024 \cdot (-4.7594) \cdot (-4.7594) - (-3.8616) \cdot (-3.8616) \cdot 7.7005 \\[6pt]
+&= 143.3082
+\end{align*}
+
+\begin{align*}
+\det G_A &=
+\begin{vmatrix}
+I_A & G_{12} & 0 \\
+I_B & G_{22} & G_{23} \\
+I_C & G_{32} & G_{33}
+\end{vmatrix}
+= I_A G_{22} G_{33} + G_{12} G_{23} I_C - I_A G_{23} G_{32} - G_{12} I_B G_{33} \\[6pt]
+&= 700 \cdot 8.6209 \cdot 7.7005 + (-3.8616) \cdot (-4.7594) \cdot 527.2727 \\
+&\quad - 700 \cdot (-4.7594) \cdot (-4.7594) - (-3.8616) \cdot 272.7273 \cdot 7.7005 \\[6pt]
+&= 48414.3437
+\end{align*}
+
+\begin{align*}
+\det G_B &=
+\begin{vmatrix}
+G_{11} & I_A & 0 \\
+G_{21} & I_B & G_{23} \\
+0 & I_C & G_{33}
+\end{vmatrix}
+= G_{11} I_B G_{33} - G_{11} G_{23} I_C - I_A G_{21} G_{33} \\[6pt]
+&= 5.9024 \cdot 272.7273 \cdot 7.7005 - 5.9024 \cdot (-4.7594) \cdot 527.2727 - 700 \cdot (-3.8616) \cdot 7.7005 \\[6pt]
+&= 48023.0642
+\end{align*}
+
+\begin{align*}
+\det G_C &=
+\begin{vmatrix}
+G_{11} & G_{12} & I_A \\
+G_{21} & G_{22} & I_B \\
+0 & G_{32} & I_C
+\end{vmatrix}
+= G_{11} G_{22} I_C + I_A G_{21} G_{32} - G_{11} I_B G_{32} - G_{12} G_{21} I_C \\[6pt]
+&= 5.9024 \cdot 8.6209 \cdot 527.2727 + 700 \cdot (-3.8616) \cdot (-4.7594) \\
+&\quad - 5.9024 \cdot 272.7273 \cdot (-4.7594) - (-3.8616) \cdot (-3.8616) \cdot 527.2727 \\[6pt]
+&= 39493.5520
+\end{align*}
+
+\begin{align*}
+U_A &= \frac{\det G_A}{\det G} = \frac{48414.3437}{143.3082} = 337.8337\,\mathrm{V} \\[6pt]
+U_B &= \frac{\det G_B}{\det G} = \frac{48023.0642}{143.3082} = 335.1034\,\mathrm{V} \\[6pt]
+U_C &= \frac{\det G_C}{\det G} = \frac{39493.5520}{143.3082} = 275.5847\,\mathrm{V}
+\end{align*}
+
+\begin{align*}
+U_{R5} &= U_B - U_C = 335.1034 - 275.5847 = 59.5187\,\mathrm{V} \\[6pt]
+I_{R5} &= \frac{U_{R5}}{R_5} = \frac{59.5187}{340} = 0.1751\,\mathrm{A} = 175.0549\,\mathrm{mA}
+\end{align*}

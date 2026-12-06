@@ -1,0 +1,78 @@
+\section{Příklad 5}
+% Jako parametr zadejte skupinu (A-H)
+\patyZadani{G}
+
+
+\begin{align*}
+\quad & i_L = \frac{u_R}{R}  \\[6pt]
+\quad & u_R + u_L = U  \\[6pt]
+\quad & i_L' = \frac{u_L}{L}, \quad i_L(0) = i_{Lp}
+\end{align*}
+
+
+\begin{align*}
+R \cdot i_L + u_L &= U \quad \Rightarrow \quad u_L = U - R \cdot i_L \\[6pt]
+i_L' &= \frac{U}{L} - \frac{R}{L} \cdot i_L \qquad / \cdot L
+\end{align*}
+
+Diferenciální rovnice:
+\begin{align*}
+L \cdot i_L' + R \cdot i_L = U, \quad i_L(0) = i_{Lp}\\[6pt]
+8 \cdot i_L' + 160 \cdot i_L = 40, \quad i_L(0) = 6\,\mathrm{A}
+\end{align*}
+
+
+Charakteristická rovnice ($i_L' \rightarrow \lambda$, $i_L \rightarrow 1$):
+\begin{align*}
+L \cdot \lambda + R = 0 \quad \Rightarrow \quad \lambda = -\frac{R}{L} = -\frac{160}{8} = -20\,\mathrm{s^{-1}}
+\end{align*}
+
+Očekávané řešení a jeho derivace:
+\begin{align*}
+i_L(t) &= k(t) \cdot e^{\lambda t} = k(t) \cdot e^{-20t} \\[6pt]
+i_L'(t) &= k'(t) \cdot e^{-20t} - 20 \cdot k(t) \cdot e^{-20t}
+\end{align*}
+
+Dosadíme $i_L$ a $i_L'$ do diferenciální rovnice:
+\begin{align*}
+& 8 \cdot \left( k'(t) \cdot e^{-20t} - 20 \cdot k(t) \cdot e^{-20t} \right) + 160 \cdot k(t) \cdot e^{-20t} = 40 \\[6pt]
+& 8 \cdot k'(t) \cdot e^{-20t} = 40 \qquad / \cdot \frac{e^{20t}}{8} \\[6pt]
+& k'(t) = 5 \cdot e^{20t} \qquad / \textstyle\int \\[6pt]
+& k(t) = \frac{5}{20} \cdot e^{20t} + k = 0.25 \cdot e^{20t} + k
+\end{align*}
+
+Dosadíme $k(t)$ do očekávaného řešení:
+\begin{align*}
+i_L(t) = \left( 0.25 \cdot e^{20t} + k \right) \cdot e^{-20t} = 0.25 + k \cdot e^{-20t}
+\end{align*}
+
+Dosadíme počáteční podmínku $i_L(0) = 6\,\mathrm{A}$:
+\begin{align*}
+6 = 0.25 + k \cdot e^{0} \quad \Rightarrow \quad k = 6 - 0.25 = 5.75
+\end{align*}
+
+Analytické řešení:
+\begin{align*}
+i_L(t) = 0.25 + 5.75 \cdot e^{-20t}\,\mathrm{A}
+\end{align*}
+
+Obecně:
+\begin{align*}
+i_L(t) = \frac{U}{R} + \left( i_{Lp} - \frac{U}{R} \right) \cdot e^{-\frac{R}{L} t} = \frac{40}{160} + \left( 6 - \frac{40}{160} \right) \cdot e^{-\frac{160}{8} t}
+\end{align*}
+
+\subsection*{Zkouška}
+
+Dosazení krajních časů:
+\begin{align*}
+t = 0: \quad & i_L(0) = 0.25 + 5.75 \cdot e^{0} = 6\,\mathrm{A} = i_{Lp} \\[6pt]
+t \rightarrow \infty: \quad & i_L(\infty) = 0.25 + 5.75 \cdot e^{-\infty} = 0.25\,\mathrm{A} = \frac{U}{R}
+\end{align*}
+
+Dosazení $i_L$ a $i_L'$ do diferenciální rovnice:
+\begin{align*}
+& i_L'(t) = -20 \cdot 5.75 \cdot e^{-20t} = -115 \cdot e^{-20t} \\[6pt]
+& 8 \cdot \left( -115 \cdot e^{-20t} \right) + 160 \cdot \left( 0.25 + 5.75 \cdot e^{-20t} \right) = 40 \\[6pt]
+& {-920} \cdot e^{-20t} + 40 + 920 \cdot e^{-20t} = 40 \\[6pt]
+& 40 = 40
+\end{align*}

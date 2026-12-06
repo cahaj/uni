@@ -1,0 +1,68 @@
+\section{Příklad 2}
+% Jako parametr zadejte skupinu (A-H)
+\druhyZadani{G}
+
+Výpočet $R_i$ (zdroj $U$ zkratujeme, $R_6$ odpojíme):
+
+\begin{center}
+\begin{circuitikz}
+    \draw (0,4) -- (0,0)
+          (0,4) to[R, l=$R_1$] (3,4) -- (5,4)
+          (3,4) to[R, l=$R_3$] (3,0)
+          (0,0) to[R, l_=$R_2$] (3,0) -- (5,0)
+          (5,4) to[R, l=$R_4$] (5,2)
+          to[R, l=$R_5$] (5,0)
+          (5,2) -- (7,2) node[ocirc]{}
+          (5,0) -- (7,0) node[ocirc]{};
+    \draw (3,4) node[circ]{} (3,0) node[circ]{} (5,2) node[circ]{} (5,0) node[circ]{};
+    \draw (7.5,1) node{$R_i$};
+\end{circuitikz}
+\end{center}
+
+\begin{align*}
+R_{12} &= R_1 + R_2 = 315 + 615 = 930\,\Omega \\[6pt]
+R_{123} &= \frac{R_3 \cdot R_{12}}{R_3 + R_{12}} = \frac{180 \cdot 930}{180 + 930} = 150.8108\,\Omega \\[6pt]
+R_{1234} &= R_{123} + R_4 = 150.8108 + 460 = 610.8108\,\Omega \\[6pt]
+R_i &= \frac{R_{1234} \cdot R_5}{R_{1234} + R_5} = \frac{610.8108 \cdot 120}{610.8108 + 120} = 100.2959\,\Omega
+\end{align*}
+
+Výpočet $U_i$ (napětí naprázdno na svorkách $R_6$):
+
+\begin{center}
+\begin{circuitikz}
+    \draw (0,4) to[dcvsource, v_=$U$] (0,0)
+          (0,4) to[R, l=$R_1$] (3,4) -- (5,4)
+          (3,4) to[R, l=$R_3$, v=$U_{R3}$] (3,0)
+          (0,0) to[R, l_=$R_2$] (3,0) -- (5,0)
+          (5,4) to[R, l=$R_4$] (5,2)
+          to[R, l=$R_5$] (5,0)
+          (5,2) -- (7,2) node[ocirc]{}
+          (5,0) -- (7,0) node[ocirc]{}
+          (7,2) to[open, v^=$U_i$] (7,0);
+    \draw (3,4) node[circ]{} (3,0) node[circ]{} (5,2) node[circ]{} (5,0) node[circ]{};
+\end{circuitikz}
+\end{center}
+
+\begin{align*}
+R_{45} &= R_4 + R_5 = 460 + 120 = 580\,\Omega \\[6pt]
+R_{345} &= \frac{R_3 \cdot R_{45}}{R_3 + R_{45}} = \frac{180 \cdot 580}{180 + 580} = 137.3684\,\Omega \\[6pt]
+R_{C} &= R_{12} + R_{345} = 930 + 137.3684 = 1067.3684\,\Omega \\[6pt]
+I &= \frac{U}{R_C} = \frac{180}{1067.3684} = 0.1686\,\mathrm{A} \\[6pt]
+U_{R3} &= I \cdot R_{345} = \frac{U}{R_C} \cdot R_{345} = \frac{180}{1067.3684} \cdot 137.3684 = 23.1657\,\mathrm{V} \\[6pt]
+U_i &= U_{R3} \cdot \frac{R_5}{R_{45}} = 23.1657 \cdot \frac{120}{580} = 4.7929\,\mathrm{V}
+\end{align*}
+
+Náhradní Théveninův obvod:
+
+\begin{center}
+\begin{circuitikz}
+    \draw (0,3) to[dcvsource, v_=$U_i$] (0,0)
+          (0,3) to[R, l=$R_i$] (3,3)
+          to[R, l_=$R_6$, v^=$U_{R6}$, i>_=$I_{R6}$] (3,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+
+\begin{align*}
+I_{R6} &= \frac{U_i}{R_i + R_6} = \frac{4.7929}{100.2959 + 250} = 0.0137\,\mathrm{A} = 13.6824\,\mathrm{mA} \\[6pt]
+U_{R6} &= R_6 \cdot I_{R6} = R_6 \cdot \frac{U_i}{R_i + R_6} = 250 \cdot \frac{4.7929}{100.2959 + 250} = 3.4206\,\mathrm{V}
+\end{align*}
