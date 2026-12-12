@@ -1,3 +1,107 @@
 \section{Příklad 4}
 % Jako parametr zadejte skupinu (A-H)
 \ctvrtyZadani{B}
+
+Úhlová frekvence a impedance:
+\begin{align*}
+\omega &= 2 \pi f = 2 \pi \cdot 80 = 502.6548\,\mathrm{rad \cdot s^{-1}} \\[6pt]
+Z_{L1} &= j \omega L_1 = j \cdot 502.6548 \cdot 0.1 = j50.2655\,\Omega \\[6pt]
+Z_{L2} &= j \omega L_2 = j \cdot 502.6548 \cdot 0.085 = j42.7257\,\Omega \\[6pt]
+Z_{C1} &= \frac{-j}{\omega C_1} = \frac{-j}{502.6548 \cdot 220 \cdot 10^{-6}} = -j9.0429\,\Omega \\[6pt]
+Z_{C2} &= \frac{-j}{\omega C_2} = \frac{-j}{502.6548 \cdot 95 \cdot 10^{-6}} = -j20.9414\,\Omega
+\end{align*}
+
+Volba smyčkových proudů (všechny ve směru hodinových ručiček):
+
+\begin{center}
+\begin{circuitikz}
+    \draw (0,2) -- (0,4)
+          to[R, l=$R_1$] (3.5,4)
+          to[vsourcesin] (7,4) -- (7,2);
+    \draw (0,2) to[cute inductor, l=$Z_{L1}$] (2.5,2)
+          to[vsourcesin] (4.5,2)
+          to[C, l=$Z_{C1}$] (7,2);
+    \draw (4.5,2) to[R, l=$R_2$] (4.5,0);
+    \draw (4.5,0) to[C, l=$Z_{C2}$] (0,0) -- (0,2);
+    \draw (7,2) -- (7,0) to[cute inductor, l=$Z_{L2}$] (4.5,0);
+    \draw (0,2) node[circ]{} (4.5,2) node[circ]{} (7,2) node[circ]{} (4.5,0) node[circ]{};
+    % sipky zdroju a napeti U_C2
+    \draw[->] (4.9,4.7) -- (5.6,4.7) node[midway, above]{$U_1$};
+    \draw[->] (3.15,2.7) -- (3.85,2.7) node[midway, above]{$U_2$};
+    \draw[->] (2.6,-1.2) -- (1.9,-1.2) node[midway, below]{$U_{C2}$};
+    % smyckove proudy
+    \draw[->, blue] (1.6,3.4) arc (90:-240:0.4);
+    \node[blue] at (1.6,3.0) {$I_A$};
+    \draw[->, blue] (2.2,1.4) arc (90:-240:0.4);
+    \node[blue] at (2.2,1.0) {$I_B$};
+    \draw[->, blue] (5.75,1.4) arc (90:-240:0.4);
+    \node[blue] at (5.75,1.0) {$I_C$};
+\end{circuitikz}
+\end{center}
+
+Rovnice smyček (II. Kirchhoffův zákon, šipka zdroje od + k $-$):
+\begin{align*}
+\text{A:} \quad & R_1 I_A + U_1 + Z_{C1} (I_A - I_C) + Z_{L1} (I_A - I_B) - U_2 = 0 \\[6pt]
+\text{B:} \quad & Z_{L1} (I_B - I_A) + U_2 + R_2 (I_B - I_C) + Z_{C2} I_B = 0 \\[6pt]
+\text{C:} \quad & Z_{C1} (I_C - I_A) + Z_{L2} I_C + R_2 (I_C - I_B) = 0
+\end{align*}
+
+Maticový zápis:
+\[
+\begin{pmatrix}
+R_1 + Z_{C1} + Z_{L1} & -Z_{L1} & -Z_{C1} \\
+-Z_{L1} & Z_{L1} + R_2 + Z_{C2} & -R_2 \\
+-Z_{C1} & -R_2 & Z_{C1} + Z_{L2} + R_2
+\end{pmatrix}
+\cdot
+\begin{pmatrix} I_A \\ I_B \\ I_C \end{pmatrix}
+=
+\begin{pmatrix} U_2 - U_1 \\ -U_2 \\ 0 \end{pmatrix}
+\]
+
+Po dosazení:
+\[
+\begin{pmatrix}
+110 + j41.2226 & -j50.2655 & j9.0429 \\
+-j50.2655 & 150 + j29.3240 & -150 \\
+j9.0429 & -150 & 150 + j33.6828
+\end{pmatrix}
+\cdot
+\begin{pmatrix} I_A \\ I_B \\ I_C \end{pmatrix}
+=
+\begin{pmatrix} 2 \\ -4 \\ 0 \end{pmatrix}
+\]
+
+$I_{C2} = I_B$, stačí tedy vypočítat $I_B$ Cramerovým pravidlem (matice je symetrická, $Z_{12} = Z_{21}$, \ldots):
+\begin{align*}
+\det Z &= Z_{11} Z_{22} Z_{33} + 2 Z_{12} Z_{23} Z_{13} - Z_{13}^2 Z_{22} - Z_{11} Z_{23}^2 - Z_{12}^2 Z_{33} \\[6pt]
+&= (1976755.8124 + j1926404.4016) - 136363.6364 + (12266.0911 + j2397.9425) \\
+&\quad - (2475000 + j927508.2292) + (378992.8090 + j85103.5063) \\[6pt]
+&= -243348.9238 + j1086397.6213
+\end{align*}
+
+\begin{align*}
+\det Z_B &=
+\begin{vmatrix}
+Z_{11} & 2 & Z_{13} \\
+Z_{21} & -4 & Z_{23} \\
+Z_{31} & 0 & Z_{33}
+\end{vmatrix}
+= -4 \cdot Z_{11} Z_{33} + 2 \cdot Z_{23} Z_{31} + 4 \cdot Z_{13}^2 - 2 \cdot Z_{21} Z_{33} \\[6pt]
+&= (-60446.0369 - j39553.9696) - j2712.8683 - 327.0958 + (-3386.1609 + j15079.6447) \\[6pt]
+&= -64159.2936 - j27187.1933
+\end{align*}
+
+\begin{align*}
+I_B &= \frac{\det Z_B}{\det Z} = \frac{-64159.2936 - j27187.1933}{-243348.9238 + j1086397.6213} = -0.0112 + j0.0616\,\mathrm{A}
+\end{align*}
+
+\begin{align*}
+U_{C2} &= Z_{C2} \cdot I_{C2} = Z_{C2} \cdot I_B = -j20.9414 \cdot (-0.0112 + j0.0616) = 1.2894 + j0.2352\,\mathrm{V} \\[6pt]
+|U_{C2}| &= \sqrt{1.2894^2 + 0.2352^2} = 1.3107\,\mathrm{V}
+\end{align*}
+
+I. kvadrant ($x > 0$, $y > 0$), výsledek arctan je správně:
+\begin{align*}
+\varphi_{C2} &= \arctan \frac{0.2352}{1.2894} = 0.1804\,\mathrm{rad} = 10.3389^{\circ}
+\end{align*}
